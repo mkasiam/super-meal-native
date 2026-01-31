@@ -1,7 +1,8 @@
+import CategoryCard from "@/src/components/CategoryCard";
 import { useCategories } from "@/src/services/meal.queries";
-import { Link } from "expo-router";
-import { StyleSheet, View } from "react-native";
-import { Button, Text } from "react-native-paper";
+import { router } from "expo-router";
+import { FlatList, StyleSheet } from "react-native";
+import { Text } from "react-native-paper";
 
 export default function HomeScreen() {
   const { data, isLoading, error } = useCategories();
@@ -10,20 +11,20 @@ export default function HomeScreen() {
   if (error) return <Text>Error Loading categories</Text>;
 
   return (
-    <View style={styles.container}>
-      <Text variant="headlineMedium">Super Meal 🍽️</Text>
-      <Text variant="bodyMedium" style={styles.subtitle}>
-        Discover meals from around the world
-        <br />
-        Total Categories: {data?.categories.length}
-      </Text>
-
-      <Link href="/meal/52772" asChild>
-        <Button mode="contained" style={styles.button}>
-          View Sample Meal
-        </Button>
-      </Link>
-    </View>
+    <FlatList
+      data={data?.categories}
+      keyExtractor={(item) => item.idCategory}
+      numColumns={2}
+      contentContainerStyle={{ padding: 8 }}
+      renderItem={({ item }) => (
+        <CategoryCard
+          title={item.strCategory}
+          description={item.strCategoryDescription}
+          image={item.strCategoryThumb}
+          onPress={() => router.push(`/category/${item.strCategory}`)}
+        />
+      )}
+    />
   );
 }
 
