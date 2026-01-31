@@ -15,6 +15,7 @@ export interface MealDetails {
   idMeal: string;
   strMeal: string;
   strArea: string;
+  strCategory: string;
   strInstructions: string;
   strMealThumb: string;
   strYoutube: string | null;

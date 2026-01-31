@@ -15,5 +15,6 @@ export const getMealsByCategory = async (category: string) => {
 export const getMealDetails = async (id: string) => {
   const res = await fetch(`${BASE_URL}/lookup.php?i=${id}`);
   if (!res.ok) throw new Error("Failed to fetch meal Details");
+  // const data = await ;
   return res.json();
 };

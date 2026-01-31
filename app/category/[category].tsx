@@ -1,7 +1,7 @@
 import MealCard from "@/src/components/MealCard";
 import { useMealsByCategory } from "@/src/services/meal.queries";
 import { router, useLocalSearchParams } from "expo-router";
-import { View, StyleSheet, FlatList } from "react-native";
+import { FlatList } from "react-native";
 import { ActivityIndicator, Text } from "react-native-paper";
 
 export default function CategoryScreen() {
@@ -14,6 +14,10 @@ export default function CategoryScreen() {
 
   if (isLoading) {
     return <ActivityIndicator />;
+  }
+
+  if (error) {
+    return <Text>Something Went Wrong..</Text>;
   }
 
   return (
@@ -30,10 +34,3 @@ export default function CategoryScreen() {
     />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 16,
-  },
-});
