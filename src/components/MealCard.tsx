@@ -1,12 +1,12 @@
 import {
-    ImageBackground,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  ImageBackground,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
-import { Button, Card, IconButton } from "react-native-paper";
+import { Card, IconButton } from "react-native-paper";
 import { MealSummary } from "../types/meal";
 
 interface Props {
@@ -23,7 +23,6 @@ export default function MealCard({ meal, onPress }: Props) {
           resizeMode="cover"
           style={styles.image}
         >
-          {/* Favourite Icon  */}
           <IconButton
             icon={"heart-outline"}
             size={22}
@@ -33,10 +32,10 @@ export default function MealCard({ meal, onPress }: Props) {
 
           {/* Overlay Content  */}
           <View style={styles.overlay}>
-            <Text style={styles.title}>{meal.strMeal}</Text>
-            <Button mode="contained-tonal" compact>
-              See Details
-            </Button>
+            <View style={styles.row}>
+              <Text style={styles.title}>{meal.strMeal.slice(0, 40)}</Text>
+              <IconButton icon="chevron-right" size={24} iconColor="#fff" />
+            </View>
           </View>
         </ImageBackground>
       </Card>
@@ -61,12 +60,22 @@ const styles = StyleSheet.create({
   },
   overlay: {
     padding: 12,
-    backgroundColor: "rgba(0,0,0,0.4)",
+    backgroundColor: "rgba(124, 116, 116, 0.7)",
+    borderRadius: 8,
   },
   title: {
     color: "#fff",
     fontSize: 18,
     fontWeight: "600",
     marginBottom: 6,
+  },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  foodIcon: {
+    margin: 0,
+    marginRight: 4,
   },
 });

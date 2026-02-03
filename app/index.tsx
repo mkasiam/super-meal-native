@@ -2,12 +2,12 @@ import CategoryCard from "@/src/components/CategoryCard";
 import { useCategories } from "@/src/services/meal.queries";
 import { router } from "expo-router";
 import { FlatList, StyleSheet } from "react-native";
-import { Text } from "react-native-paper";
+import { ActivityIndicator, Text } from "react-native-paper";
 
 export default function HomeScreen() {
   const { data, isLoading, error } = useCategories();
 
-  if (isLoading) return <Text>Loading..</Text>;
+  if (isLoading) return <ActivityIndicator />;
   if (error) return <Text>Error Loading categories</Text>;
 
   return (

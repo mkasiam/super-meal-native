@@ -12,18 +12,11 @@ import {
   View,
 } from "react-native";
 
+import MealDetailsSkeleton from "@/src/components/MealDetailsSkeleton";
 import { useMealDetails } from "@/src/services/meal.queries";
 import { extractIngradients } from "@/src/services/meal.utils";
 import { useState } from "react";
-import {
-  ActivityIndicator,
-  Button,
-  Card,
-  Divider,
-  FAB,
-  IconButton,
-} from "react-native-paper";
-import MealDetailsSkeleton from "@/src/components/MealDetailsSkeleton";
+import { Button, Card, Divider, FAB, IconButton } from "react-native-paper";
 
 if (
   Platform.OS === "android" &&
@@ -68,7 +61,7 @@ export default function MealDetails() {
             style={styles.favIcon}
             onPress={() => {}}
           />
-          <View style={styles.heroOVerlay}>
+          <View style={styles.heroOverlay}>
             <Text style={styles.title}>{meal.strMeal}</Text>
             <Text style={styles.subtitle}>{meal.strArea}</Text>
           </View>
@@ -94,11 +87,11 @@ export default function MealDetails() {
             LayoutAnimation.easeInEaseOut();
             setIngredientsOpen(!ingredientsOpen);
           }}
+          style={styles.ingredient}
         >
           <Text style={styles.sectionTitle}>Ingredients</Text>
           <IconButton icon={ingredientsOpen ? "chevron-up" : "chevron-down"} />
         </Pressable>
-
         {ingredientsOpen && (
           <Card style={styles.table}>
             <View style={styles.tableRow}>
@@ -119,7 +112,7 @@ export default function MealDetails() {
         )}
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Instructions</Text>
+          <Text style={[styles.sectionTitle, { marginTop: 16, marginBottom: 12 }]}>Instructions</Text>
 
           {meal.strInstructions
             .split(".")
@@ -185,7 +178,14 @@ const styles = StyleSheet.create({
   },
   table: {
     marginHorizontal: 16,
-    padding: 8,
+    padding: 12,
+    marginTop: 12,
+    backgroundColor: "#f3f3f3",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   tableRow: {
     flexDirection: "row",
@@ -203,5 +203,18 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 16,
     bottom: 16,
+  },
+  ingredient: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: 4,
+    backgroundColor: "#f3f3f3",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
 });
