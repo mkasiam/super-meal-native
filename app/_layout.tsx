@@ -13,11 +13,19 @@ export default function RootLayout() {
         <PaperProvider theme={theme}>
           <Stack
             screenOptions={{
-              headerStyle: { backgroundColor: "#6200EE" },
-              headerTintColor: "#FFFFFF",
-              headerTitleStyle: { fontWeight: "bold" },
+              headerShadowVisible: false,
+              headerTitleAlign: "center",
             }}
-          />
+          >
+            <Stack.Screen name="index" options={{ title: "Meals" }} />
+
+            <Stack.Screen
+              name="category/[category]"
+              options={{ title: "Category" }}
+            />
+
+            <Stack.Screen name="meal/[meal]" options={{ title: "Recipe" }} />
+          </Stack>
         </PaperProvider>
       </QueryClientProvider>
     </SafeAreaProvider>

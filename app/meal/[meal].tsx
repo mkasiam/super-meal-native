@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import {
   ImageBackground,
   LayoutAnimation,
@@ -23,6 +23,7 @@ import {
   FAB,
   IconButton,
 } from "react-native-paper";
+import MealDetailsSkeleton from "@/src/components/MealDetailsSkeleton";
 
 if (
   Platform.OS === "android" &&
@@ -37,7 +38,7 @@ export default function MealDetails() {
   const { data: item, isLoading, error } = useMealDetails(id);
 
   if (isLoading) {
-    return <ActivityIndicator />;
+    return <MealDetailsSkeleton />;
   }
 
   if (error || !item) {
@@ -49,6 +50,12 @@ export default function MealDetails() {
 
   return (
     <>
+      <Stack.Screen
+        options={{
+          title: meal.strMeal,
+        }}
+      />
+
       <ScrollView showsVerticalScrollIndicator={false}>
         <ImageBackground
           source={{ uri: meal.strMealThumb }}
